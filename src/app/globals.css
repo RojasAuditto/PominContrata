@@ -1,42 +1,256 @@
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* =========================================================
+   PominContrata — Design System (Grupo Pomin)
+   Fonte da verdade: design-sys-default-pomin.md
+   ========================================================= */
 
-@media (prefers-color-scheme: dark) {
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* Superfícies */
+    --background: 205 40% 98%;
+    --foreground: 215 25% 14%;
+    --card: 210 25% 98%; /* #F7F9FB */
+    --card-foreground: 215 25% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 14%;
+
+    /* Marca */
+    --primary: 209 84% 36%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 197 71% 70%;
+
+    /* Neutras */
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 215 25% 14%;
+    --muted: 210 30% 96%;
+    --muted-foreground: 215 14% 45%;
+    --accent: 207 80% 94%;
+    --accent-foreground: 215 25% 14%;
+
+    /* Estados */
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 160 70% 38%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Forms / focus */
+    --border: 210 25% 90%;
+    --input: 210 25% 90%;
+    --ring: 209 84% 36%;
+
+    /* Radius global */
+    --radius: 5px;
+
+    /* Paleta categórica (KPIs / charts) */
+    --hub-blue: 209 84% 36%;
+    --hub-blue-soft: 197 71% 70%;
+    --hub-amber: 38 92% 50%;
+    --hub-emerald: 160 70% 38%;
+    --hub-indigo: 215 60% 50%;
+    --hub-rose: 346 70% 55%;
+
+    /* Sidebar */
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 215 25% 14%;
+    --sidebar-primary: 209 84% 36%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 207 80% 94%;
+    --sidebar-accent-foreground: 215 25% 14%;
+    --sidebar-border: 210 25% 90%;
+    --sidebar-ring: 209 84% 36%;
+
+    /* Largura da sidebar app-shell */
+    --sb-open: 240px;
+    --sb-closed: 64px;
+  }
+
+  .dark {
+    --background: 0 0% 2.7%; /* #070707 */
+    --foreground: 210 17% 92%;
+    --card: 220 10% 9%; /* #14161A */
+    --card-foreground: 210 17% 92%;
+    --popover: 240 7% 6%;
+    --popover-foreground: 210 17% 92%;
+
+    --primary: 197 71% 70%; /* azul claro no dark */
+    --primary-foreground: 207 60% 8%;
+    --primary-glow: 197 71% 70%;
+
+    --secondary: 207 28% 14%;
+    --secondary-foreground: 210 17% 92%;
+    --muted: 207 28% 14%;
+    --muted-foreground: 215 14% 60%;
+    --accent: 197 50% 18%;
+    --accent-foreground: 210 17% 92%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 160 60% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 55%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 207 22% 17%;
+    --input: 207 22% 17%;
+    --ring: 197 71% 70%;
+
+    --sidebar-background: 207 50% 5%;
+    --sidebar-foreground: 210 17% 92%;
+    --sidebar-primary: 197 71% 70%;
+    --sidebar-primary-foreground: 207 60% 8%;
+    --sidebar-accent: 197 50% 18%;
+    --sidebar-accent-foreground: 210 17% 92%;
+    --sidebar-border: 207 22% 17%;
+    --sidebar-ring: 197 71% 70%;
+  }
+
+  @media (min-width: 1536px) {
+    :root { --sb-open: 280px; --sb-closed: 72px; }
+  }
+  @media (min-width: 1920px) {
+    :root { --sb-open: 320px; --sb-closed: 80px; }
   }
 }
 
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  button,
+  input,
+  select,
+  textarea {
+    font-family: var(--font-oxanium), system-ui, -apple-system, sans-serif;
+    letter-spacing: 0;
+  }
+
+  body {
+    @apply text-foreground;
+    background: radial-gradient(circle at 95% 95%, hsl(207 80% 85% / 0.25), transparent 45%),
+      linear-gradient(180deg, hsl(0 0% 100% / 0.5), hsl(205 40% 98% / 0.85));
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+  .dark body {
+    background: #070707;
+    background-attachment: fixed;
+  }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@layer components {
+  /* Gradiente principal — avatares, botões premium, glows */
+  .hub-gradient {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-glow)) 100%);
+  }
+  .hub-gradient-subtle {
+    background: linear-gradient(135deg, hsl(var(--accent)) 0%, hsl(var(--secondary)) 100%);
+  }
+
+  /* Card universal literal (sem precisar do <Card> shadcn) */
+  .hub-card {
+    background-color: #f7f9fb;
+    border: 1px solid hsl(0 0% 0% / 0.08);
+  }
+  .dark .hub-card {
+    background-color: #14161a;
+    border: 1px solid hsl(0 0% 100% / 0.1);
+  }
+
+  /* Linha de tabela / item de lista "zebra" */
+  .hub-row {
+    background-color: hsl(0 0% 0% / 0.025);
+    border: 1px solid hsl(0 0% 0% / 0.06);
+  }
+  .dark .hub-row {
+    background-color: hsl(0 0% 100% / 0.025);
+    border: 1px solid hsl(0 0% 100% / 0.1);
+  }
+
+  /* Botão primário com glow azul */
+  .hub-btn-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--primary-glow)) 100%);
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 8px 24px -10px hsl(var(--primary) / 0.45);
+  }
+  .hub-btn-primary:hover {
+    filter: brightness(1.05);
+  }
+
+  /* Item de navegação ativo — assinatura visual do shell (seção 19/25) */
+  .nav-active-bg {
+    background: linear-gradient(88.76deg, rgba(76, 124, 149, 0.08) 1.14%, rgba(76, 124, 149, 0.1) 98.42%);
+  }
+  .dark .nav-active-bg {
+    background: linear-gradient(88.76deg, rgba(255, 255, 255, 0.1) 1.14%, rgba(76, 124, 149, 0.1) 98.42%);
+  }
+  .nav-active-border {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 5px;
+    padding: 1px;
+    background: linear-gradient(88.76deg, rgba(76, 124, 149, 0.3) 1.14%, rgba(76, 124, 149, 0.35) 98.42%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .dark .nav-active-border {
+    background: linear-gradient(88.76deg, rgba(255, 255, 255, 0.35) 1.14%, rgba(76, 124, 149, 0.35) 98.42%);
+  }
+
+  /* Scroll fino corporativo */
+  .hub-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(0 0% 0% / 0.12) transparent;
+  }
+  .dark .hub-scroll {
+    scrollbar-color: hsl(0 0% 100% / 0.1) transparent;
+  }
+  .hub-scroll::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .hub-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .hub-scroll::-webkit-scrollbar-thumb {
+    background: hsl(0 0% 0% / 0.12);
+    border-radius: 8px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+  .dark .hub-scroll::-webkit-scrollbar-thumb {
+    background: hsl(0 0% 100% / 0.12);
+    background-clip: padding-box;
+  }
+
+  /* Pílulas de filtro (FilterPills) — literais autorizados em 2.3 */
+  .filter-pills-track {
+    background-color: hsl(var(--muted) / 0.6);
+  }
+  .dark .filter-pills-track {
+    background-color: hsl(215 15% 11%);
+  }
+  .filter-pill-active {
+    @apply bg-card shadow-sm;
+  }
+  .dark .filter-pill-active {
+    background-color: hsl(215 15% 19%);
+  }
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+@layer utilities {
+  .animate-fade-in {
+    animation: fade-in 0.3s ease-out;
   }
 }
